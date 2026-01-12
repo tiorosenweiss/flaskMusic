@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='bootstrap.css') }}">
+</head>
+<body>
+
+    {% with messages = get_flashed_messages() %}
+    {%  if messages %}
+        <ul class="list-unstyled" id="messages">
+        {% for message in messages %}
+            <li class="alert alert-danger">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+
+   <div class="container">
+    <form method="post" action="/login">
+        {{ form.csrf_token() }}
+        <fieldset>
+            <legend>Digite suas credencias</legend>
+            <div class="mb-3">
+                <!-- <label class="mb-3" for="txtLogin">Login</label>
+                <input type="text" name="txtLogin" id="txtLogin" class="form-control"><br> -->
+                {{ form.usuario.label(class="form-label") }}
+                {{ form.usuario(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+                <!-- <label class="mb-3" for="txtSenha">Senha</label>
+                <input type="password" name="txtSenha" id="txtSenha" class="form-control"><br> -->
+                {{ form.senha.label(class="form-label") }}
+                {{ form.senha(class="form-control") }}
+            </div>
+            <div class="mb-3">
+            <!-- <button type="submit" class="btn btn-primary">Logar</button> -->
+                {{ form.logar(class="btn btn-primary") }}
+            </div>
+        </fieldset>
+
+    </form>
+   </div>
+</body>
+</html>

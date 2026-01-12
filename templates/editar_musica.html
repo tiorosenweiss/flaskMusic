@@ -1,0 +1,51 @@
+{% extends "padrao.html" %}
+
+{% block conteudo %}
+
+<form method="post" action="{{ url_for('atualizar') }}" enctype="multipart/form-data">
+
+<fieldset>
+
+    {{ musica.csrf_token() }}
+
+    <figure class="img-thumbnail mb-3">
+        <img class="img-fluid" src="{{ url_for('imagem', nome_imagem=album_musica) }}">
+        <figcaption>
+            <label for="arquivo" class="form-label">Seleciona uma nova imagem</label>
+            <input type="file" name="arquivo" id="arquivo" accept=".jpg, .jpeg, .png" class="form-control">
+        </figcaption>
+    </figure>
+
+    <input type="hidden" name="txtId" value="{{ id }}">
+
+    <div class="mb-3">
+       <!-- <label for="txtNomeMusica"> Música:</label>
+        <input type="text" name="txtNomeMusica" id="txtNomeMusica" class="form-control" value="{{ musica.nome_musica }}"> -->
+        {{ musica.nome.label(class="form-label") }}
+        {{ musica.nome(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+    <!-- <label for="txtArtista">Artista:</label>
+        <input type="text" name="txtArtista" id="txtArtista" class="form-control" value="{{ musica.artista }}"> -->
+        {{ musica.artista.label(class="form-label") }}
+        {{ musica.artista(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <!-- <label for="txtGenero">Genêro:</label>
+        <input type="text" name="txtGenero" id="txtGenero" class="form-control" value="{{ musica.genero }}"> -->
+        {{ musica.genero.label(class="form-label") }}
+        {{ musica.genero(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <!-- <button type="submit" class="btn btn-primary">Alterar</button> -->
+        {{ musica.cadastrar(class="btn btn-primary") }}
+    </div>
+
+</fieldset>
+</form>
+{%  endblock %}
+
+

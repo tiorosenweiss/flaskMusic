@@ -1,0 +1,46 @@
+{% extends "padrao.html" %}
+
+{% block conteudo %}
+
+<form method="post" action="/adicionar" enctype="multipart/form-data">
+
+<fieldset>
+
+    {{ form.csrf_token() }}
+
+    <div class="mb-3">
+        <label for="arquivo" class="form-label">Escolha a Capa do Album</label>
+        <input type="file" class="form-control" name="arquivo" id="arquivo" accept=".jpg, .jpeg, .png">
+    </div>
+
+    <div class="mb-3">
+        <!-- <label for="txtNomeMusica"> Música:</label>
+        <input type="text" name="txtNomeMusica" id="txtNomeMusica" class="form-control"> -->
+        {{ form.nome.label(class="form-label") }}
+        {{ form.nome(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <!-- <label for="txtArtista">Artista:</label>
+        <input type="text" name="txtArtista" id="txtArtista" class="form-control"> -->
+       {{ form.artista.label(class="form-label") }}
+       {{ form.artista(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <!-- <label for="txtGenero">Genêro:</label>
+        <input type="text" name="txtGenero" id="txtGenero" class="form-control"> -->
+        {{ form.genero.label(class="form-label") }}
+        {{ form.genero(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <!-- <button type="submit" class="btn btn-primary">Cadastrar</button> -->
+        {{ form.cadastrar(class="btn btn-primary") }}
+    </div>
+
+</fieldset>
+</form>
+{%  endblock %}
+
+
