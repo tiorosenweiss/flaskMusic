@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: '12345'
+      MYSQL_DATABASE: 'playmusica'
+    ports:
+      - "3306:3306"
+    volumes:
+      # Esse volume garante que os dados não sumam ao desligar o container
+      - db_data:/var/lib/mysql
+
+  web:
+    build: .
+    container_name: flask_app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_DEBUG=1
+    depends_on:
+      - db
+
+volumes:
+  db_data:

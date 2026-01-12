@@ -1,5 +1,8 @@
 import os
 
+
+servidor = 'db'
+
 SECRET_KEY= 'AgoraDescriptografaEssaMerdaAqui1980'
 
 SQLALCHEMY_DATABASE_URI = \
